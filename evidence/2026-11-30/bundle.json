@@ -1,0 +1,21 @@
+{
+  "measuredAt": "2026-11-30T12:51:57.166Z",
+  "targetKbGzip": 75,
+  "ceilingKbGzip": 125,
+  "initialJsKbGzip": 79.7,
+  "initialCssKbGzip": 3,
+  "largestRouteChunkKbGzip": 21.3,
+  "mockDemoChunkKbGzip": 178.9,
+  "initialFiles": [
+    {
+      "file": "assets/index-DS0ofjF3.js",
+      "kbGzip": 33.3
+    },
+    {
+      "file": "assets/vendor-BDgSB2ba.js",
+      "kbGzip": 46.5
+    }
+  ],
+  "meetsTarget": false,
+  "pass": true
+}

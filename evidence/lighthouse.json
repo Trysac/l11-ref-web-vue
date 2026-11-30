@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "kind": "lighthouse",
+  "project": "l11-ref-web-vue",
+  "generatedAt": "2026-11-30T12:52:49.720Z",
+  "commit": "ed014d5",
+  "hardware": "Intel(R) Core(TM) Ultra 7 258V, 32 GB RAM",
+  "metrics": [
+    {
+      "name": "mobile.login.performance",
+      "value": 99,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, mobile, simulated throttling, median of 3"
+    },
+    {
+      "name": "mobile.login.accessibility",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, mobile, simulated throttling, median of 3"
+    },
+    {
+      "name": "mobile.login.best_practices",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, mobile, simulated throttling, median of 3"
+    },
+    {
+      "name": "mobile.login.seo",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, mobile, simulated throttling, median of 3"
+    },
+    {
+      "name": "mobile.login.lcp_ms",
+      "value": 755,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "mobile.login.tbt_ms",
+      "value": 106,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "mobile.login.cls",
+      "value": 0,
+      "unit": "score",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "mobile.agenda.performance",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, mobile, simulated throttling, median of 3"
+    },
+    {
+      "name": "mobile.agenda.accessibility",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, mobile, simulated throttling, median of 3"
+    },
+    {
+      "name": "mobile.agenda.best_practices",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, mobile, simulated throttling, median of 3"
+    },
+    {
+      "name": "mobile.agenda.seo",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, mobile, simulated throttling, median of 3"
+    },
+    {
+      "name": "mobile.agenda.lcp_ms",
+      "value": 756,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "mobile.agenda.tbt_ms",
+      "value": 75,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "mobile.agenda.cls",
+      "value": 0,
+      "unit": "score",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "desktop.login.performance",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, desktop, simulated throttling, median of 1"
+    },
+    {
+      "name": "desktop.login.accessibility",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, desktop, simulated throttling, median of 1"
+    },
+    {
+      "name": "desktop.login.best_practices",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, desktop, simulated throttling, median of 1"
+    },
+    {
+      "name": "desktop.login.seo",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, desktop, simulated throttling, median of 1"
+    },
+    {
+      "name": "desktop.login.lcp_ms",
+      "value": 207,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "desktop.login.tbt_ms",
+      "value": 0,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "desktop.login.cls",
+      "value": 0,
+      "unit": "score",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "desktop.agenda.performance",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, desktop, simulated throttling, median of 1"
+    },
+    {
+      "name": "desktop.agenda.accessibility",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, desktop, simulated throttling, median of 1"
+    },
+    {
+      "name": "desktop.agenda.best_practices",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, desktop, simulated throttling, median of 1"
+    },
+    {
+      "name": "desktop.agenda.seo",
+      "value": 100,
+      "unit": "score",
+      "higherIsBetter": true,
+      "method": "Lighthouse 13, desktop, simulated throttling, median of 1"
+    },
+    {
+      "name": "desktop.agenda.lcp_ms",
+      "value": 207,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "desktop.agenda.tbt_ms",
+      "value": 5,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    },
+    {
+      "name": "desktop.agenda.cls",
+      "value": 0,
+      "unit": "score",
+      "higherIsBetter": false,
+      "method": "Lighthouse simulated"
+    }
+  ]
+}

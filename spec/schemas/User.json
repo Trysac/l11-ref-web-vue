@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/User.json",
+  "title": "User",
+  "type": "object",
+  "description": "Public view of a user.",
+  "required": [
+    "id",
+    "email",
+    "displayName",
+    "locale"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "displayName": {
+      "type": "string"
+    },
+    "locale": {
+      "$ref": "Locale.json"
+    }
+  }
+}

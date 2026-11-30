@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/WebhookSubscriptionCreated.json",
+  "title": "WebhookSubscriptionCreated",
+  "description": "A subscription plus its signing secret (only on creation).",
+  "allOf": [
+    {
+      "$ref": "WebhookSubscription.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "secret"
+      ],
+      "properties": {
+        "secret": {
+          "type": "string",
+          "minLength": 32,
+          "description": "HMAC-SHA256 key, prefix `whsec_`."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Problem.json",
+  "title": "Problem",
+  "type": "object",
+  "description": "RFC 9457 problem details with Aforo extensions.",
+  "required": [
+    "type",
+    "title",
+    "status",
+    "code"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "format": "uri",
+      "description": "Stable problem type URI from `problems.yaml`."
+    },
+    "title": {
+      "type": "string",
+      "description": "Short summary in the negotiated language (`Accept-Language`, es or en; default en)."
+    },
+    "status": {
+      "type": "integer",
+      "minimum": 400,
+      "maximum": 599,
+      "description": "HTTP status."
+    },
+    "detail": {
+      "type": "string",
+      "description": "Human-readable explanation of this occurrence."
+    },
+    "instance": {
+      "type": "string",
+      "description": "Request path of this occurrence."
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]+$",
+      "description": "Short stable code, the last segment of `type`."
+    },
+    "errors": {
+      "type": "array",
+      "description": "Field errors for `validation-failed`.",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "message"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "JSON Pointer or parameter name."
+          },
+          "message": {
+            "type": "string",
+            "description": "Localized message."
+          }
+        }
+      }
+    },
+    "traceId": {
+      "type": "string",
+      "description": "W3C trace id of the request."
+    }
+  }
+}

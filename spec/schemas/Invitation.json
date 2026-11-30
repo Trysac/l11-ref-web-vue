@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Invitation.json",
+  "title": "Invitation",
+  "type": "object",
+  "description": "An invitation to join an organization (RN-15). It never carries a user id, a display\nname or anything that depends on whether the email has an account.\n",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "orgId",
+    "email",
+    "role",
+    "status",
+    "createdAt",
+    "expiresAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "orgId": {
+      "$ref": "Id.json"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Normalized to lower case."
+    },
+    "role": {
+      "$ref": "Role.json"
+    },
+    "status": {
+      "$ref": "InvitationStatus.json"
+    },
+    "createdAt": {
+      "$ref": "Timestamp.json"
+    },
+    "expiresAt": {
+      "$ref": "Timestamp.json"
+    }
+  }
+}

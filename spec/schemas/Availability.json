@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Availability.json",
+  "title": "Availability",
+  "type": "object",
+  "description": "Seat counters of an event.",
+  "required": [
+    "eventId",
+    "status",
+    "capacity",
+    "seatsTaken",
+    "seatsAvailable",
+    "waitlistEnabled",
+    "waitlistCapacity",
+    "waitlistTaken",
+    "version"
+  ],
+  "properties": {
+    "eventId": {
+      "$ref": "Id.json"
+    },
+    "status": {
+      "$ref": "EventStatus.json"
+    },
+    "capacity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "seatsTaken": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seatsAvailable": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "waitlistEnabled": {
+      "type": "boolean"
+    },
+    "waitlistCapacity": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "`ceil(capacity × 0.5)` when the waitlist is enabled, else 0 (RN-03)."
+    },
+    "waitlistTaken": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

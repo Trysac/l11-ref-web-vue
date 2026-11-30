@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Membership.json",
+  "title": "Membership",
+  "type": "object",
+  "description": "A user's role in an organization.",
+  "required": [
+    "orgId",
+    "userId",
+    "role",
+    "displayName",
+    "email",
+    "version",
+    "createdAt"
+  ],
+  "properties": {
+    "orgId": {
+      "$ref": "Id.json"
+    },
+    "userId": {
+      "$ref": "Id.json"
+    },
+    "role": {
+      "$ref": "Role.json"
+    },
+    "displayName": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "createdAt": {
+      "$ref": "Timestamp.json"
+    }
+  }
+}

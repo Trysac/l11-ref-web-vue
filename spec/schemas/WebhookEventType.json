@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/WebhookEventType.json",
+  "title": "WebhookEventType",
+  "type": "string",
+  "enum": [
+    "booking.confirmed",
+    "booking.waitlisted",
+    "booking.promoted",
+    "booking.cancelled",
+    "booking.checked_in",
+    "event.updated",
+    "event.cancelled"
+  ],
+  "description": "Webhook event type."
+}

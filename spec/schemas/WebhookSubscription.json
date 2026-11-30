@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/WebhookSubscription.json",
+  "title": "WebhookSubscription",
+  "type": "object",
+  "description": "An outbound webhook subscription.",
+  "required": [
+    "id",
+    "orgId",
+    "url",
+    "events",
+    "active",
+    "version",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "orgId": {
+      "$ref": "Id.json"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "WebhookEventType.json"
+      }
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "createdAt": {
+      "$ref": "Timestamp.json"
+    }
+  }
+}

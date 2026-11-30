@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/RegisterRequest.json",
+  "title": "RegisterRequest",
+  "type": "object",
+  "description": "New user.",
+  "additionalProperties": false,
+  "required": [
+    "email",
+    "password",
+    "displayName"
+  ],
+  "properties": {
+    "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 254
+    },
+    "password": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 128
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "locale": {
+      "$ref": "Locale.json"
+    }
+  }
+}

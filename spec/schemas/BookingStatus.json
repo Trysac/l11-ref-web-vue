@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/BookingStatus.json",
+  "title": "BookingStatus",
+  "type": "string",
+  "enum": [
+    "confirmed",
+    "waitlisted",
+    "cancelled",
+    "checked_in"
+  ],
+  "description": "Booking status."
+}

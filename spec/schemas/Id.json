@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Id.json",
+  "title": "Id",
+  "type": "string",
+  "format": "uuid",
+  "description": "Lower-case UUID."
+}

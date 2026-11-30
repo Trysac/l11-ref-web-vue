@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Timestamp.json",
+  "title": "Timestamp",
+  "type": "string",
+  "format": "date-time",
+  "description": "UTC RFC 3339 timestamp ending in `Z`.",
+  "pattern": "Z$"
+}

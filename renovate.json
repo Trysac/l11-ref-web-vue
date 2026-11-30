@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":pinAllExceptPeerDependencies"],
+  "schedule": ["before 6am on the first day of the month"],
+  "rangeStrategy": "pin",
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev tooling"
+    },
+    {
+      "matchPackagePrefixes": ["@angular/", "@angular-devkit/"],
+      "groupName": "angular"
+    },
+    {
+      "matchPackageNames": ["angular-eslint", "typescript-eslint", "eslint", "@eslint/js"],
+      "groupName": "lint"
+    }
+  ]
+}

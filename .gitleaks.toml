@@ -1,0 +1,22 @@
+# gitleaks configuration for l11-ref-web-vue (from portfolio-platform repo-template).
+# Extends the default ruleset; only example files and documented placeholders are allow-listed.
+title = "l11-ref-web-vue"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Example environment files carry placeholders only; build outputs and deps are not source"
+paths = ['''(^|/)\.env\.example$''', '''(^|/)node_modules/''', '''(^|/)dist/''', '''(^|/)dev-dist/''', '''(^|/)coverage/''', '''(^|/)package-lock\.json$''', '''(^|/)tools/catalog/\.cache/''', '''(^|/)playwright-report/''', '''(^|/)test-results/''',
+  '''^\.tools/''',
+  '''^dist/''',
+  '''^coverage/'''
+]
+
+[[allowlists]]
+description = "Documented placeholder values used in docs, tests and examples"
+regexes = ['''(?i)(change-me|replace-me|your-[a-z-]+-here|sk-example|example-key|test-key-not-real|demo-key)''']
+
+[[allowlists]]
+description = "Vendored public spec seed: synthetic webhook secrets (whsec_...) documented in r1-aforo-spec docs/seed.md"
+paths = ['''(^|/)spec/seed-v1\.json$''']

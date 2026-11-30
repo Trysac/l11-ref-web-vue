@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/CalendarToken.json",
+  "title": "CalendarToken",
+  "type": "object",
+  "description": "A feed token (shown once).",
+  "required": [
+    "id",
+    "token",
+    "url",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "token": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "description": "Path of the feed including the token."
+    },
+    "createdAt": {
+      "$ref": "Timestamp.json"
+    }
+  }
+}

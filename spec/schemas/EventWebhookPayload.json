@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/EventWebhookPayload.json",
+  "title": "EventWebhookPayload",
+  "type": "object",
+  "description": "Envelope of an `event.*` notification.",
+  "required": [
+    "id",
+    "type",
+    "occurredAt",
+    "orgId",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "event.updated",
+        "event.cancelled"
+      ]
+    },
+    "occurredAt": {
+      "$ref": "Timestamp.json"
+    },
+    "orgId": {
+      "$ref": "Id.json"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "event"
+      ],
+      "properties": {
+        "event": {
+          "$ref": "Event.json"
+        }
+      }
+    }
+  }
+}

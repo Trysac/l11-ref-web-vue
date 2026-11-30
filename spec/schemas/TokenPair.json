@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/TokenPair.json",
+  "title": "TokenPair",
+  "type": "object",
+  "description": "Access and refresh tokens.",
+  "required": [
+    "accessToken",
+    "refreshToken",
+    "tokenType",
+    "expiresIn",
+    "user"
+  ],
+  "properties": {
+    "accessToken": {
+      "type": "string",
+      "description": "ES256 JWT",
+      "15 minutes.": null
+    },
+    "refreshToken": {
+      "type": "string",
+      "description": "Opaque",
+      "14 days": null,
+      "rotated on every use.": null
+    },
+    "tokenType": {
+      "type": "string",
+      "enum": [
+        "Bearer"
+      ]
+    },
+    "expiresIn": {
+      "type": "integer",
+      "const": 900
+    },
+    "user": {
+      "$ref": "User.json"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/AuditEntry.json",
+  "title": "AuditEntry",
+  "type": "object",
+  "description": "One mutation (RN-12).",
+  "required": [
+    "id",
+    "at",
+    "actorId",
+    "action",
+    "resourceType",
+    "resourceId",
+    "patch",
+    "traceId"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "at": {
+      "$ref": "Timestamp.json"
+    },
+    "actorId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid",
+      "description": "Null for system actions."
+    },
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.[a-z_]+$",
+      "description": "e.g. `booking.create`, `event.cancel`."
+    },
+    "resourceType": {
+      "$ref": "AuditResourceType.json"
+    },
+    "resourceId": {
+      "$ref": "Id.json"
+    },
+    "patch": {
+      "type": "array",
+      "description": "RFC 6902 JSON Patch from the previous to the new representation.",
+      "items": {
+        "type": "object",
+        "required": [
+          "op",
+          "path"
+        ],
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove",
+              "replace",
+              "move",
+              "copy",
+              "test"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "value": {},
+          "from": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "traceId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    }
+  }
+}

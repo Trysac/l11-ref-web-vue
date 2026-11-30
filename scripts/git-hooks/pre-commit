@@ -1,0 +1,8 @@
+#!/bin/sh
+# Blocks secrets from entering the history (public repository after release).
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --no-banner --redact --config .gitleaks.toml || exit 1
+elif [ "${ALLOW_NO_GITLEAKS:-0}" != "1" ]; then
+  echo "pre-commit: gitleaks is required (install it, or set ALLOW_NO_GITLEAKS=1 on purpose)." >&2
+  exit 1
+fi

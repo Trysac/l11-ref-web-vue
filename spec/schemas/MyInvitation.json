@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/MyInvitation.json",
+  "title": "MyInvitation",
+  "type": "object",
+  "description": "An invitation addressed to the caller, with the organization name.",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "orgId",
+    "orgName",
+    "email",
+    "role",
+    "status",
+    "createdAt",
+    "expiresAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "orgId": {
+      "$ref": "Id.json"
+    },
+    "orgName": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "role": {
+      "$ref": "Role.json"
+    },
+    "status": {
+      "$ref": "InvitationStatus.json"
+    },
+    "createdAt": {
+      "$ref": "Timestamp.json"
+    },
+    "expiresAt": {
+      "$ref": "Timestamp.json"
+    }
+  }
+}

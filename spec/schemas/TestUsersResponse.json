@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/TestUsersResponse.json",
+  "title": "TestUsersResponse",
+  "type": "object",
+  "description": "Created users with ready-to-use access tokens.",
+  "required": [
+    "users"
+  ],
+  "properties": {
+    "users": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "accessToken"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "Id.json"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "accessToken": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

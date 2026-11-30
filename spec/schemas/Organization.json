@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Organization.json",
+  "title": "Organization",
+  "type": "object",
+  "description": "A tenant.",
+  "required": [
+    "id",
+    "name",
+    "slug",
+    "locale",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "locale": {
+      "$ref": "Locale.json"
+    },
+    "createdAt": {
+      "$ref": "Timestamp.json"
+    }
+  }
+}

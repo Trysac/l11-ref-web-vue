@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/MembershipCreate.json",
+  "title": "MembershipCreate",
+  "type": "object",
+  "description": "Invite an email to the organization with a role (RN-15).",
+  "additionalProperties": false,
+  "required": [
+    "email",
+    "role"
+  ],
+  "properties": {
+    "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 254
+    },
+    "role": {
+      "$ref": "Role.json"
+    }
+  }
+}

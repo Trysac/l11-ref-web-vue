@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/VenueCreate.json",
+  "title": "VenueCreate",
+  "type": "object",
+  "description": "New venue.",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "timezone"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 240
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+$|^UTC$"
+    }
+  }
+}

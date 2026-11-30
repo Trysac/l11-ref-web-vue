@@ -8,3 +8,16 @@
 HANDOFF.md
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Project
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.aforo-e2e/
+.tools/
+.env
+evidence/local/
+evidence/ux/
+*.tsbuildinfo

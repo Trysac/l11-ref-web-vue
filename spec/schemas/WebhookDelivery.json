@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/WebhookDelivery.json",
+  "title": "WebhookDelivery",
+  "type": "object",
+  "description": "One outbound notification and its attempts.",
+  "required": [
+    "id",
+    "webhookId",
+    "eventType",
+    "payloadId",
+    "status",
+    "attempts",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "webhookId": {
+      "$ref": "Id.json"
+    },
+    "eventType": {
+      "$ref": "WebhookEventType.json"
+    },
+    "payloadId": {
+      "$ref": "Id.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "succeeded",
+        "failed"
+      ]
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Automatic attempts are at most 7; each redelivery adds one."
+    },
+    "responseStatus": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "lastAttemptAt": {
+      "description": "Business clock (spec 3.8).",
+      "oneOf": [
+        {
+          "$ref": "Timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nextAttemptAt": {
+      "description": "Business clock (spec 3.8); the retry itself is scheduled on real time.",
+      "oneOf": [
+        {
+          "$ref": "Timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "createdAt": {
+      "$ref": "Timestamp.json"
+    }
+  }
+}

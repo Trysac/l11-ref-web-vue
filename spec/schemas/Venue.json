@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Venue.json",
+  "title": "Venue",
+  "type": "object",
+  "description": "A place with an IANA time zone.",
+  "required": [
+    "id",
+    "orgId",
+    "name",
+    "timezone",
+    "version",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "orgId": {
+      "$ref": "Id.json"
+    },
+    "name": {
+      "type": "string"
+    },
+    "address": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA time zone",
+      "e.g. America/Lima.": null
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "createdAt": {
+      "$ref": "Timestamp.json"
+    },
+    "updatedAt": {
+      "$ref": "Timestamp.json"
+    }
+  }
+}

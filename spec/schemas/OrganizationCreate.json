@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/OrganizationCreate.json",
+  "title": "OrganizationCreate",
+  "type": "object",
+  "description": "New organization.",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "slug"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$"
+    },
+    "locale": {
+      "$ref": "Locale.json"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/AuditResourceType.json",
+  "title": "AuditResourceType",
+  "type": "string",
+  "enum": [
+    "organization",
+    "membership",
+    "invitation",
+    "venue",
+    "event",
+    "booking",
+    "webhook",
+    "calendar_token"
+  ],
+  "description": "Audited resource type."
+}

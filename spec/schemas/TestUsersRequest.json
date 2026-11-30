@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/TestUsersRequest.json",
+  "title": "TestUsersRequest",
+  "type": "object",
+  "description": "Bulk member creation (test mode only).",
+  "additionalProperties": false,
+  "required": [
+    "orgId",
+    "count",
+    "emailPrefix"
+  ],
+  "properties": {
+    "orgId": {
+      "$ref": "Id.json"
+    },
+    "role": {
+      "$ref": "Role.json"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "emailPrefix": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,30}$"
+    }
+  }
+}

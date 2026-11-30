@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Booking.json",
+  "title": "Booking",
+  "type": "object",
+  "description": "A seat reservation.",
+  "required": [
+    "id",
+    "orgId",
+    "eventId",
+    "userId",
+    "seats",
+    "status",
+    "waitlistPosition",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "orgId": {
+      "$ref": "Id.json"
+    },
+    "eventId": {
+      "$ref": "Id.json"
+    },
+    "userId": {
+      "$ref": "Id.json"
+    },
+    "seats": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "status": {
+      "$ref": "BookingStatus.json"
+    },
+    "waitlistPosition": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "1-based FIFO position while `waitlisted`",
+      "else null.": null
+    },
+    "createdAt": {
+      "$ref": "Timestamp.json"
+    },
+    "updatedAt": {
+      "$ref": "Timestamp.json"
+    },
+    "cancelledAt": {
+      "oneOf": [
+        {
+          "$ref": "Timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "checkedInAt": {
+      "oneOf": [
+        {
+          "$ref": "Timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

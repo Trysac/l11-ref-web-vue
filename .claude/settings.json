@@ -8,5 +8,6 @@
       "Read(**/coverage/**)",
       "Read(**/.turbo/**)"
     ]
-  }
+  },
+  "includeCoAuthoredBy": false
 }

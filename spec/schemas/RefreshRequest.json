@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/RefreshRequest.json",
+  "title": "RefreshRequest",
+  "type": "object",
+  "description": "A refresh token.",
+  "additionalProperties": false,
+  "required": [
+    "refreshToken"
+  ],
+  "properties": {
+    "refreshToken": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 512
+    }
+  }
+}

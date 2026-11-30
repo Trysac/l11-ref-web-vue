@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Locale.json",
+  "title": "Locale",
+  "type": "string",
+  "enum": [
+    "es",
+    "en"
+  ],
+  "description": "Preferred language."
+}

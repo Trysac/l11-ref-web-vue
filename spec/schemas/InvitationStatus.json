@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/InvitationStatus.json",
+  "title": "InvitationStatus",
+  "type": "string",
+  "enum": [
+    "pending",
+    "accepted",
+    "revoked",
+    "expired"
+  ],
+  "description": "`expired` is derived: a `pending` invitation whose `expiresAt` is not after now."
+}

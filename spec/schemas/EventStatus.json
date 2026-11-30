@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/EventStatus.json",
+  "title": "EventStatus",
+  "type": "string",
+  "enum": [
+    "draft",
+    "published",
+    "cancelled",
+    "finished"
+  ],
+  "description": "`finished` is derived: a `published` event whose `end` is not after now."
+}

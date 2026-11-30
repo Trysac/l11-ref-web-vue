@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/BookingWebhookPayload.json",
+  "title": "BookingWebhookPayload",
+  "type": "object",
+  "description": "Envelope of a `booking.*` notification.",
+  "required": [
+    "id",
+    "type",
+    "occurredAt",
+    "orgId",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "Id.json"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "booking.confirmed",
+        "booking.waitlisted",
+        "booking.promoted",
+        "booking.cancelled",
+        "booking.checked_in"
+      ]
+    },
+    "occurredAt": {
+      "$ref": "Timestamp.json"
+    },
+    "orgId": {
+      "$ref": "Id.json"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "booking"
+      ],
+      "properties": {
+        "booking": {
+          "$ref": "Booking.json"
+        }
+      }
+    }
+  }
+}

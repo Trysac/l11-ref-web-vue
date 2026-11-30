@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trysac/r1-aforo-spec/blob/main/contract/schemas/components/Fingerprint.json",
+  "title": "Fingerprint",
+  "type": "object",
+  "description": "Counts and checksums of the current data set.",
+  "required": [
+    "seedVersion",
+    "counts",
+    "checksums"
+  ],
+  "properties": {
+    "seedVersion": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "organizations",
+        "users",
+        "memberships",
+        "venues",
+        "events",
+        "bookings",
+        "webhookSubscriptions"
+      ],
+      "properties": {
+        "organizations": {
+          "type": "integer"
+        },
+        "users": {
+          "type": "integer"
+        },
+        "memberships": {
+          "type": "integer"
+        },
+        "venues": {
+          "type": "integer"
+        },
+        "events": {
+          "type": "integer"
+        },
+        "bookings": {
+          "type": "integer"
+        },
+        "webhookSubscriptions": {
+          "type": "integer"
+        }
+      }
+    },
+    "checksums": {
+      "type": "object",
+      "required": [
+        "seatsTaken",
+        "waitlistTaken",
+        "eventsByStatus",
+        "bookingsByStatus"
+      ],
+      "properties": {
+        "seatsTaken": {
+          "type": "integer",
+          "description": "Sum of `seatsTaken` over all events."
+        },
+        "waitlistTaken": {
+          "type": "integer",
+          "description": "Sum of `waitlistTaken` over all events."
+        },
+        "eventsByStatus": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "bookingsByStatus": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

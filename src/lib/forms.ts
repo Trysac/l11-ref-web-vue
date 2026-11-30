@@ -51,7 +51,10 @@ export function specSchema<T extends object, B>(
       if (validate(toBody(v))) return { value: v, errors: [] };
       const errs = toFieldErrors(validate.errors ?? []);
       return {
-        errors: Object.entries(errs).map(([field, key]) => ({ path: fieldMap[field] ?? field, errors: [key] })),
+        errors: Object.entries(errs).map(([field, key]) => ({
+          path: fieldMap[field] ?? field,
+          errors: [key],
+        })),
       };
     },
   };

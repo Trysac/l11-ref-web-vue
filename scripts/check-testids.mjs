@@ -23,7 +23,7 @@ const source = files('src')
 const missing = ids.filter((id) => !source.includes(`'${id}'`) && !source.includes(`"${id}"`));
 const routeSrc = readFileSync('src/router.ts', 'utf8');
 const missingRoutes = routes.filter(
-  (r) => !routeSrc.includes(`'${r.replace('$', '$eventId')}'`) && !routeSrc.includes(`'${r}'`),
+  (r) => !routeSrc.includes(`'${r.replace('$', ':eventId')}'`) && !routeSrc.includes(`'${r}'`),
 );
 
 if (ids.length < 90) {

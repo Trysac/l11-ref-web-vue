@@ -3,6 +3,7 @@ import globals from 'globals';
 import vue from 'eslint-plugin-vue';
 import vueA11y from 'eslint-plugin-vuejs-accessibility';
 import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript';
+import skipFormatting from '@vue/eslint-config-prettier/skip-formatting';
 
 export default defineConfigWithVueTs(
   {
@@ -32,6 +33,10 @@ export default defineConfigWithVueTs(
     rules: {
       'vue/no-v-html': 'error',
       'vue/multi-word-component-names': 'off',
+      // A wrapping <label> or for/id is enough; requiring both rejects valid markup.
+      'vuejs-accessibility/label-has-for': ['error', { required: { some: ['nesting', 'id'] } }],
+      // FormField renders the <label for> and passes the id to its slot control.
+      'vuejs-accessibility/form-control-has-label': ['error', { labelComponents: ['FormField'] }],
       'no-restricted-syntax': [
         'error',
         { selector: "CallExpression[callee.name='eval']", message: 'eval is banned (strict CSP).' },
@@ -56,4 +61,6 @@ export default defineConfigWithVueTs(
       ],
     },
   },
+  // Prettier owns formatting; drop the stylistic rules that fight it.
+  skipFormatting,
 );

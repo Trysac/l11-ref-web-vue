@@ -51,7 +51,8 @@ const persistSrc = readFileSync('src/lib/session-persist.ts', 'utf8');
 if (/\b(localStorage|indexedDB)\b|document\.cookie/.test(persistSrc))
   problems.push('src/lib/session-persist.ts: tokens may be mirrored to sessionStorage only');
 for (const f of [...files('src'), ...files('mocks')]) {
-  if (/(session-persist|qaBugs)\.ts$/.test(f)) continue;
+  // mocks/browser.ts keeps the mock database (no tokens) across reloads in the demo build.
+  if (/(session-persist|qaBugs)\.ts$|mocks[\\/]browser\.ts$/.test(f)) continue;
   if (/sessionStorage\.setItem/.test(readFileSync(f, 'utf8')))
     problems.push(`${f}: sessionStorage write outside session-persist`);
 }

@@ -34,7 +34,7 @@ export function initialLocale(): Locale {
 
 const compile: MessageCompiler = (message) => {
   const text = typeof message === 'string' ? message : '';
-  return (ctx) => fill(text, (ctx.values ?? {}) as Vars);
+  return (ctx: { values?: unknown }) => fill(text, (ctx.values ?? {}) as Vars);
 };
 
 export function makeI18n(locale: Locale = initialLocale()) {

@@ -1,7 +1,7 @@
 // The per-tab token mirror (ADR-0003): the only module that writes tokens to web storage, and only
 // to sessionStorage. The Pinia session store keeps the tokens in memory and calls this mirror so a
 // reload or a deep link in the same tab can resume the session; a new tab or window starts signed
-// out. localStorage, IndexedDB and cookies are never used for tokens (scripts/check-security.mjs).
+// out. No other web storage and no cookie ever holds tokens (scripts/check-security.mjs).
 const REFRESH_KEY = 'aforo.refresh';
 const ACCESS_KEY = 'aforo.access';
 

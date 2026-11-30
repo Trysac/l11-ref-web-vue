@@ -23,7 +23,15 @@ export default defineConfig({
         'src/lib/validators.gen.*',
         'mocks/browser.ts',
       ],
-      thresholds: { statements: 80, lines: 80, branches: 70, functions: 75 },
+      // Protocol: ≥80 % overall, ≥90 % for lib and composables.
+      thresholds: {
+        statements: 80,
+        lines: 80,
+        branches: 70,
+        functions: 75,
+        'src/lib/**': { statements: 90, lines: 90 },
+        'src/composables/**': { statements: 90, lines: 90 },
+      },
     },
   },
 });

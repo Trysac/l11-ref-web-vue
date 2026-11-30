@@ -30,7 +30,12 @@ function settle(ok: boolean) {
 </script>
 
 <template>
-  <div v-testid="'toast'" role="status" aria-live="polite" :class="feedbackState.message ? 'toast toast-visible' : 'toast'">
+  <div
+    v-testid="'toast'"
+    role="status"
+    aria-live="polite"
+    :class="feedbackState.message ? 'toast toast-visible' : 'toast'"
+  >
     {{ feedbackState.message }}
   </div>
   <dialog
@@ -43,8 +48,12 @@ function settle(ok: boolean) {
     @cancel.prevent="settle(false)"
   >
     <template v-if="feedbackState.confirm">
-      <h2 id="confirm-title">{{ feedbackState.confirm.title }}</h2>
-      <p v-if="feedbackState.confirm.body" id="confirm-body">{{ feedbackState.confirm.body }}</p>
+      <h2 id="confirm-title">
+        {{ feedbackState.confirm.title }}
+      </h2>
+      <p v-if="feedbackState.confirm.body" id="confirm-body">
+        {{ feedbackState.confirm.body }}
+      </p>
       <div class="row end">
         <button v-testid="'confirm-dismiss'" type="button" class="btn btn-ghost" @click="settle(false)">
           {{ t('app.cancel') }}

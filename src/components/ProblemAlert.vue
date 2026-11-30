@@ -7,7 +7,9 @@ import { errorCode } from '../lib/problems';
 const props = defineProps<{ error?: unknown; code?: string }>();
 const { t, locale } = useLocale();
 const c = computed(() => props.code ?? errorCode(props.error));
-const key = computed(() => (lookup(locale.value, `problem.${c.value}`) ? `problem.${c.value}` : 'problem.generic'));
+const key = computed(() =>
+  lookup(locale.value, `problem.${c.value}`) ? `problem.${c.value}` : 'problem.generic',
+);
 </script>
 
 <template>

@@ -1,7 +1,19 @@
 <script setup lang="ts">
-const version = __APP_VERSION__;
+import { watchEffect } from 'vue';
+import FeedbackHost from './components/FeedbackHost.vue';
+import Shell from './components/Shell.vue';
+import { useLocale } from './i18n';
+import { setLanguageProvider } from './lib/api/client';
+
+// Every request carries Accept-Language from the selected locale (RN-14).
+const { locale } = useLocale();
+setLanguageProvider(() => locale.value);
+watchEffect(() => {
+  document.documentElement.lang = locale.value;
+});
 </script>
 
 <template>
-  <main>Aforo {{ version }}</main>
+  <Shell />
+  <FeedbackHost />
 </template>

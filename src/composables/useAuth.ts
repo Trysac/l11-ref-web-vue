@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/vue-query';
 import { computed } from 'vue';
 import { api, rawRefresh, unwrap } from '../lib/api/client';
 import type { components } from '../lib/api/schema';
+import { clearMirror } from '../lib/session-persist';
 import { usePreferencesStore } from '../stores/preferences';
 import { session, useSessionStore, type TokenPair } from '../stores/session';
 
@@ -43,14 +44,19 @@ export function useAuth() {
   const loading = computed(() => signedIn.value && (meQuery.isPending.value || orgsQuery.isPending.value));
 
   function signIn(pair: TokenPair) {
-    qc.removeQueries();
+    qc.removeQueries({ type: 'inactive' });
     session.set(pair);
+    // Mounted observers (the shell's me and orgs) keep a removed query's data and never refetch it,
+    // so a sign-in over a resumed session would still show the previous user: reset and refetch.
+    void qc.resetQueries();
   }
   async function signOut() {
     // With an expired access token the logout answers 401. Rotate, then revoke the token we hold
     // after the rotation (replaying the old body would leave the new refresh token valid).
     const revoke = async (refreshToken: string) =>
       (await api.POST('/api/v1/auth/logout', { body: { refreshToken } })).response.status;
+    // Forget the tab mirror first: a reload while the revoke is in flight must not resume the session.
+    clearMirror();
     try {
       if (session.refreshToken && (await revoke(session.refreshToken)) === 401) {
         if ((await session.refresh(rawRefresh)) && session.refreshToken) await revoke(session.refreshToken);

@@ -22,7 +22,7 @@ browser on another origin cannot call it directly.
 
 ## Decision
 
-Option 2 for `VITE_AFORO_BACKEND=msw` (the default). For `proxy`, the app calls its own origin and the
+Option 2 for `VITE_AFORO_BACKEND=mock` (the default). For `proxy`, the app calls its own origin and the
 Vite dev/preview server forwards `/api`, `/.well-known`, `/healthz` and `/readyz` to `AFORO_API_URL`,
 validated by `isAllowedBackendUrl` (only `http://localhost`, `http://127.0.0.1` or `https://`).
 

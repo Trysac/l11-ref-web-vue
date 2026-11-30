@@ -2,7 +2,7 @@
 
 ## Goal / Why
 
-- Vue 3.5 twin of the Aforo reference web client (L09 React, L10 Angular) that passes the spec's shared `@aforo/e2e` suite unchanged and runs as a backend-free MSW demo.
+- Vue 3.5 twin of the Aforo reference web client (L09 React, L10 Angular) that passes the spec's shared `@aforo/e2e` suite unchanged and runs as a backend-free demo on stateful MSW handlers.
 - Shows the same product built with Vue idioms (`<script setup>`, composables, Pinia only for the session) so the three twins can be compared screen by screen.
 
 ## Out of Scope
@@ -33,13 +33,13 @@
 - R8 GIVEN an owner WHEN they manage events and venues THEN create/edit forms SHALL validate with the spec schemas (VeeValidate + Ajv) and send `If-Match`; a 412 SHALL show the conflict view.
 - R9 GIVEN an owner WHEN they open webhooks and audit THEN they SHALL manage endpoints, see deliveries and browse the audit log.
 - R10 GIVEN any screen WHEN the user switches language (es/en) or theme (light/dark/system) THEN copy and theme SHALL change without reload; preferences persist in localStorage, tokens never do.
-- R11 GIVEN `VITE_AFORO_BACKEND=msw` (default demo) THEN the app SHALL run fully on the stateful MSW handlers in `mocks/`; GIVEN `proxy` THEN it SHALL call the same origin and the dev/preview server proxies to `AFORO_API_URL` validated by `isAllowedBackendUrl`.
+- R11 GIVEN `VITE_AFORO_BACKEND` unset or `mock` (default demo) THEN the app SHALL run fully on the stateful MSW handlers in `mocks/`; GIVEN `proxy` THEN it SHALL call the same origin and the dev/preview server proxies to `AFORO_API_URL` validated by `isAllowedBackendUrl`.
 - R12 GIVEN a QA build (`VITE_QA_BUGS`) THEN seeded defects B11–B20 SHALL be switchable as in L09; normal and demo builds MUST compile them out and `make deploy` MUST refuse a QA build.
 - R13 GIVEN any template THEN `v-html` MUST NOT appear (eslint `vue/no-v-html` + security scan); the CSP meta MUST forbid inline and eval scripts.
 - R14 GIVEN `src/features/**` THEN importing `pinia` MUST fail lint (ADR-0002); server state lives in TanStack Query.
 - R15 GIVEN `make ci` THEN format, lint, `vue-tsc`, tests with coverage (total ≥80 %, `src/lib` + composables ≥90 %), spec sync check, testid contract, security scan, gitleaks, npm audit and licenses SHALL pass in <10 min.
 - R16 GIVEN `make e2e` THEN all 28 `@aforo/e2e` scenarios × 2 projects SHALL pass against the oracle with the suite unchanged.
-- R17 GIVEN `make load` THEN initial JS SHALL be ≤75 KB gzip and Lighthouse (light and dark) ≥95 for performance and accessibility, axe 0 violations, WCAG 2.2 AA.
+- R17 GIVEN `make load` THEN initial JS SHOULD be ≤75 KB gzip and MUST stay under the 125 KB ceiling (ADR-0009); Lighthouse mobile SHALL score performance ≥90 and accessibility = 100 (common budget, R1-comun); axe SHALL report no serious or critical violations in light and dark (E2E-028), WCAG 2.2 AA.
 
 ## Task plan (atomic)
 

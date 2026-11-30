@@ -368,4 +368,15 @@ describe('shell', () => {
     renderAt('/no-such-page');
     expect(await screen.findByTestId('problem-alert')).toHaveAttribute('data-problem-code', 'not-found');
   });
+
+  it('keeps the skip link as the first Tab stop on load and focuses main after navigation (E2E-027)', async () => {
+    const { user, router } = renderAt('/login');
+    await screen.findByTestId('login-form');
+    const main = screen.getByTestId('main');
+    expect(document.activeElement).not.toBe(main);
+    await user.tab();
+    expect(screen.getByTestId('skip-link')).toHaveFocus();
+    await router.push('/register');
+    await waitFor(() => expect(main).toHaveFocus());
+  });
 });

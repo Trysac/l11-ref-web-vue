@@ -18,6 +18,11 @@ export default defineConfig({
   plugins: [vue()],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    // Every component is <script setup> or a render function: Vue's Options API and devtools hooks
+    // are compiled out of the initial chunk (ADR-0009).
+    __VUE_OPTIONS_API__: 'false',
+    __VUE_PROD_DEVTOOLS__: 'false',
+    __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
     // Composition API only, no devtools hooks: lets the bundler drop vue-i18n's legacy API.
     __VUE_I18N_FULL_INSTALL__: 'false',
     __VUE_I18N_LEGACY_API__: 'false',

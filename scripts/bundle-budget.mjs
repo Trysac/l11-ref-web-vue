@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Initial-JS budget (card §9: target ≤ 90 KB gzip; ADR-0009 sets the hard ceiling). Measures the JS
+// Initial-JS budget (card: target ≤ 75 KB gzip; ADR-0009 sets the hard ceiling of 125 KB). Measures the JS
 // referenced by dist/index.html (entry + modulepreload): what a first visit downloads before any
 // route chunk. The MSW demo chunk is excluded: it loads only in mock mode, after the entry.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-const TARGET_KB = 90;
+const TARGET_KB = 75;
 const CEILING_KB = 125;
 const html = readFileSync('dist/index.html', 'utf8');
 const scripts = [...html.matchAll(/src="\/?(assets\/[^"]+\.js)"/g)].map((m) => m[1]);

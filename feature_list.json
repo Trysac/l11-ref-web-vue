@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "rules": "NEVER delete or edit steps/descriptions; mutate ONLY `passes` after running `verification_cmd`.",
+  "features": [
+    {
+      "id": "F001",
+      "category": "security",
+      "description": "Session tokens held in the Pinia store, mirrored per tab only by session-persist; single-flight refresh",
+      "spec_ref": "SPEC.md#R1",
+      "verification_cmd": "npx vitest run src/stores src/lib/session-persist.test.ts",
+      "steps": ["Log in", "Reload", "Session survives; 401 triggers one refresh"],
+      "passes": false
+    },
+    {
+      "id": "F002",
+      "category": "functional",
+      "description": "Org selector scopes requests and drops old-org queries",
+      "spec_ref": "SPEC.md#R2",
+      "verification_cmd": "npx vitest run src/features/shell",
+      "steps": ["Pick org B", "Requests carry org B; org A cache removed"],
+      "passes": false
+    },
+    {
+      "id": "F003",
+      "category": "functional",
+      "description": "Agenda filters and cursor paging reflected in the URL",
+      "spec_ref": "SPEC.md#R3",
+      "verification_cmd": "npx vitest run src/features/agenda",
+      "steps": ["Filter by text and venue", "URL query updated; next page uses cursor"],
+      "passes": false
+    },
+    {
+      "id": "F004",
+      "category": "functional",
+      "description": "Availability polls every 10 s with If-None-Match and pauses when hidden",
+      "spec_ref": "SPEC.md#R4",
+      "verification_cmd": "npx vitest run src/composables src/features/event",
+      "steps": ["Open event", "304 keeps data", "Hidden tab stops polling"],
+      "passes": false
+    },
+    {
+      "id": "F005",
+      "category": "functional",
+      "description": "Booking sends one Idempotency-Key reused on retry; problems show copy",
+      "spec_ref": "SPEC.md#R5",
+      "verification_cmd": "npx vitest run src/composables src/features/event",
+      "steps": ["Confirm booking", "Retry reuses key", "Sold-out problem shows copy"],
+      "passes": false
+    },
+    {
+      "id": "F006",
+      "category": "functional",
+      "description": "My bookings lists and cancels with confirmation",
+      "spec_ref": "SPEC.md#R6",
+      "verification_cmd": "npx vitest run src/features/bookings",
+      "steps": ["Open my bookings", "Cancel one", "List updated"],
+      "passes": false
+    },
+    {
+      "id": "F007",
+      "category": "functional",
+      "description": "Staff panel: virtualised attendees, check-in, CSV",
+      "spec_ref": "SPEC.md#R7",
+      "verification_cmd": "npx vitest run src/features/staff",
+      "steps": ["Open staff panel", "Check in", "Download CSV"],
+      "passes": false
+    },
+    {
+      "id": "F008",
+      "category": "functional",
+      "description": "Manage events and venues with spec validation, If-Match and 412 conflict view",
+      "spec_ref": "SPEC.md#R8",
+      "verification_cmd": "npx vitest run src/features/manage",
+      "steps": ["Edit event", "Invalid field rejected", "412 shows conflict view"],
+      "passes": false
+    },
+    {
+      "id": "F009",
+      "category": "functional",
+      "description": "Webhooks, deliveries with redelivery, audit log",
+      "spec_ref": "SPEC.md#R9",
+      "verification_cmd": "npx vitest run src/features/webhooks src/features/audit",
+      "steps": ["Open webhooks", "Redeliver", "Filter audit"],
+      "passes": false
+    },
+    {
+      "id": "F010",
+      "category": "ui",
+      "description": "Language es/en and theme light/dark/system switch without reload",
+      "spec_ref": "SPEC.md#R10",
+      "verification_cmd": "npx vitest run src/stores src/features/shell",
+      "steps": ["Switch to en", "Switch to dark", "No reload; preference persisted"],
+      "passes": false
+    },
+    {
+      "id": "F011",
+      "category": "functional",
+      "description": "MSW demo mode and validated same-origin proxy mode",
+      "spec_ref": "SPEC.md#R11",
+      "verification_cmd": "npx vitest run mocks src/lib",
+      "steps": ["Build demo", "Build proxy with AFORO_API_URL"],
+      "passes": false
+    },
+    {
+      "id": "F012",
+      "category": "functional",
+      "description": "Seeded QA defects B11-B20 behind VITE_QA_BUGS, off in normal builds",
+      "spec_ref": "SPEC.md#R12",
+      "verification_cmd": "npx vitest run src/lib/qaBugs.test.ts",
+      "steps": ["Normal build: empty set", "QA build: listed defects on", "Deploy refuses QA build"],
+      "passes": false
+    },
+    {
+      "id": "F013",
+      "category": "security",
+      "description": "No v-html, strict CSP, pinia banned in features",
+      "spec_ref": "SPEC.md#R13",
+      "verification_cmd": "npm run lint && node scripts/check-security.mjs",
+      "steps": ["Lint", "Security scan"],
+      "passes": false
+    },
+    {
+      "id": "F014",
+      "category": "quality",
+      "description": "make ci green under 10 minutes with coverage gates",
+      "spec_ref": "SPEC.md#R15",
+      "verification_cmd": "./make ci",
+      "steps": ["Run make ci"],
+      "passes": false
+    },
+    {
+      "id": "F015",
+      "category": "e2e",
+      "description": "Shared @aforo/e2e 28 scenarios x 2 projects pass against the oracle",
+      "spec_ref": "SPEC.md#R16",
+      "verification_cmd": "./make e2e",
+      "steps": ["Start oracle", "Run suite"],
+      "passes": false
+    },
+    {
+      "id": "F016",
+      "category": "performance",
+      "description": "Initial JS <=75 KB gzip; Lighthouse >=95 light/dark; axe 0",
+      "spec_ref": "SPEC.md#R17",
+      "verification_cmd": "./make load",
+      "steps": ["Build", "Bundle check", "Lighthouse light and dark"],
+      "passes": false
+    }
+  ]
+}

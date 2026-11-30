@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Security checks from the L11 card: no raw HTML injection (no v-html), no runtime code generation,
-// tokens only in memory, strict CSP (no 'unsafe-inline' scripts, no 'unsafe-eval'), backend URL
+// tokens in memory with a per-tab mirror (ADR-0003), strict CSP (no 'unsafe-inline' scripts, no 'unsafe-eval'), backend URL
 // validation present.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -46,6 +46,15 @@ if (!/connect-src[^;]*https:\/\/cloudflareinsights\.com/.test(csp))
 const sessionSrc = readFileSync('src/stores/session.ts', 'utf8');
 if (/\b(localStorage|sessionStorage|indexedDB)\b|document\.cookie/.test(sessionSrc))
   problems.push('src/stores/session.ts: tokens must live in memory only');
+// Only the per-tab mirror may write tokens to web storage, and only to sessionStorage.
+const persistSrc = readFileSync('src/lib/session-persist.ts', 'utf8');
+if (/\b(localStorage|indexedDB)\b|document\.cookie/.test(persistSrc))
+  problems.push('src/lib/session-persist.ts: tokens may be mirrored to sessionStorage only');
+for (const f of [...files('src'), ...files('mocks')]) {
+  if (/(session-persist|qaBugs)\.ts$/.test(f)) continue;
+  if (/sessionStorage\.setItem/.test(readFileSync(f, 'utf8')))
+    problems.push(`${f}: sessionStorage write outside session-persist`);
+}
 // The backend URL policy must exist and be enforced on AFORO_API_URL.
 if (!/isAllowedBackendUrl\(apiTarget\)/.test(readFileSync('vite.config.ts', 'utf8')))
   problems.push('vite.config.ts: AFORO_API_URL is not validated with isAllowedBackendUrl');

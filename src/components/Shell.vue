@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Header, navigation by role, account panel, main landmark and the data-source footer (R1, R2, R10).
-import { computed, ref, watch } from 'vue';
-import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router';
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
+import { RouterLink, RouterView, START_LOCATION, useRoute, useRouter } from 'vue-router';
 import { isOwner, isStaff, useAuth, type Role } from '../composables/useAuth';
 import { useLocale, type Locale } from '../i18n';
 import { currentBackend, setBackend, type BackendMode } from '../lib/backend';
@@ -36,13 +36,12 @@ const nav = computed(() => NAV.filter((n) => n.show(role.value)));
 const headerStyle = qaBug('B20') ? { marginTop: '4px' } : undefined; // B20 (QA build only)
 
 // After client-side navigation, focus <main> so screen readers start at the new content (not on
-// the first load: the skip link must stay the first Tab stop, E2E-027).
-watch(
-  () => route.path,
-  (path, old) => {
-    if (old !== undefined && path !== old) document.getElementById('main')?.focus({ preventScroll: true });
-  },
-);
+// the first load, which comes from START_LOCATION: the skip link must stay the first Tab stop, E2E-027).
+const stopFocus = router.afterEach((to, from, failure) => {
+  if (!failure && from !== START_LOCATION && to.path !== from.path)
+    void nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }));
+});
+onUnmounted(stopFocus);
 
 // The session can end anywhere (refused refresh, sign-out elsewhere): leave signed-in pages.
 watch(

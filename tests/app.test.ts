@@ -78,6 +78,32 @@ describe('auth', () => {
     expect(db.sessions.has(bodies[1]!)).toBe(false);
     server.events.removeAllListeners();
   });
+
+  it('signing in over a resumed session shows the new user, not the previous one (E2E-015)', async () => {
+    // A reload during sign-out can resume the old tab session on the login page.
+    signIn('emma');
+    const { user } = renderAt('/login');
+    await screen.findByText('Emma Wilson');
+    await user.type(await screen.findByTestId('login-email'), 'noah@aforo.example');
+    await user.type(screen.getByTestId('login-password'), PASSWORD);
+    await user.click(screen.getByTestId('login-submit'));
+    expect(await screen.findByTestId('nav-staff')).toBeVisible();
+    expect(screen.queryByText('Emma Wilson')).toBeNull();
+  });
+
+  it('sign-out forgets the tab session before the network revoke finishes', async () => {
+    signIn('emma');
+    const { user } = renderAt('/agenda');
+    await screen.findAllByTestId('event-card');
+    let mirrored: string | null = 'unset';
+    server.events.on('request:start', ({ request }) => {
+      if (request.url.endsWith('/auth/logout')) mirrored = sessionStorage.getItem('aforo.refresh');
+    });
+    await user.click(screen.getByTestId('logout'));
+    await waitFor(() => expect(session.signedIn).toBe(false));
+    expect(mirrored).toBeNull();
+    server.events.removeAllListeners();
+  });
 });
 
 describe('agenda and event', () => {

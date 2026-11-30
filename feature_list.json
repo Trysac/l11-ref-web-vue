@@ -117,7 +117,7 @@
       "spec_ref": "SPEC.md#R13",
       "verification_cmd": "npm run lint && node scripts/check-security.mjs",
       "steps": ["Lint", "Security scan"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F014",
@@ -126,7 +126,7 @@
       "spec_ref": "SPEC.md#R15",
       "verification_cmd": "./make ci",
       "steps": ["Run make ci"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F015",
@@ -135,7 +135,7 @@
       "spec_ref": "SPEC.md#R16",
       "verification_cmd": "./make e2e",
       "steps": ["Start oracle", "Run suite"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F016",
@@ -144,7 +144,7 @@
       "spec_ref": "SPEC.md#R17",
       "verification_cmd": "./make load",
       "steps": ["Build", "Bundle check", "Lighthouse light and dark"],
-      "passes": false
+      "passes": true
     }
   ]
 }

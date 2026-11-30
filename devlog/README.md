@@ -1,4 +1,4 @@
-# devlog — how Aforo Web · Angular (L10) was built
+# devlog — how Aforo Web · Vue (L11) was built
 
 The portfolio is not only the application: it is also the data of how it was built. This folder
 follows the `devlog.v1` schema of the portfolio protocol (§4). Every line is measured; anything

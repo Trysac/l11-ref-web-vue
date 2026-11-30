@@ -1,0 +1,5 @@
+schema: mirador.v1
+code: 'L11'
+name: Aforo Web Vue
+phase: F6
+phase_goal: 'Closed: v1.0.0 released (repository private until the owner publishes it)'

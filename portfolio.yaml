@@ -1,0 +1,82 @@
+# Manifest for the Portfolio Hub (doc 06 §6.1, mesh block §6 bis). Figures are not typed here: the
+# hub reads them from the evidence files listed below.
+schemaVersion: 1
+id: l11-ref-web-vue
+title: Aforo Web · Vue
+tagline: Same app, same E2E suite — modern Vue next to React and Angular
+type: application
+domains: [web-frontend, accessibility, api-client, reference-architecture]
+status: beta
+featured: false
+period: { start: '2026-11', end: null }
+role: Lead engineer (client architecture, API contract, testing)
+stack:
+  [
+    typescript,
+    vue,
+    pinia,
+    tanstack-query,
+    vue-router,
+    vue-i18n,
+    openapi-fetch,
+    vee-validate,
+    ajv,
+    msw,
+    vitest,
+    playwright,
+  ]
+links:
+  demo: null # needs-miguel: Cloudflare Pages project (docs/handoff/miguel-checklist.md #1)
+  video: null
+  caseStudy: hub
+problem: >-
+  Comparisons between Vue, React and Angular rarely hold the rest constant, so teams choosing a
+  framework, or moving from the Options API, cannot see what changes and what stays the same.
+outcomes:
+  - The shared 28-scenario E2E suite passes on desktop and mobile with zero changes, the same suite as the React and Angular twins.
+  - <script setup> components, composables, TanStack Query and Pinia only for the session, with a React-to-Vue pattern table.
+  - Idempotent booking with safe retry, If-Match conflict view and ETag polling, all driven by the OpenAPI contract.
+  - The smallest initial bundle of the three twins.
+evidence:
+  - { kind: lighthouse, source: evidence/2026-11-30/lighthouse.json }
+  - { kind: other, source: evidence/2026-11-30/bundle.json }
+  - { kind: other, source: evidence/2026-11-30/e2e-summary.json }
+  - { kind: sbom, source: sbom.cdx.json }
+media:
+  cover: docs/img/preview.png
+  gallery:
+    - docs/img/screens/dark-desktop-agenda.png
+    - docs/img/screens/light-mobile-event.png
+    - docs/img/screens/dark-mobile-agenda.png
+    - docs/img/screens/light-desktop-staff.png
+highlights: [contract-first, modern-vue, composables, idempotent-writes, accessibility, backend-free-demo]
+learnings:
+  - A repeated dynamic import() still waits a task even when the chunk is cached; resolving from the cached module lets a route commit its URL before a reload can interrupt it.
+  - In TanStack Query, removing a query that a mounted component still observes keeps its data; signing in over a resumed session has to reset and refetch, or the header keeps the previous user.
+visibility: private # needs-miguel: owner rule, repositories stay private until published
+draft: true
+commercial:
+  name: Aforo
+  nameValidated: false
+  elevatorPitch: >-
+    The same booking app built in Vue, React and Angular against one executable contract, so teams
+    can compare frameworks with everything else held constant.
+  proofs:
+    - 56/56 shared end-to-end runs, the same suite as the React and Angular twins, with zero changes
+  audience: Product teams and agencies choosing a frontend framework; teams on Vue 2 or the Options API
+  differentiator: A like-for-like twin of a React app, judged by the same tests, with a pattern-by-pattern table
+  hook: What does Vue look like in 2026 when it has to pass the same tests as React and Angular?
+  keywords: [vue, composition api, pinia, booking ui, accessibility, openapi]
+mesh:
+  provides:
+    - { kind: file, name: aforo-web-vue }
+  consumes:
+    - { kind: api, name: aforo-api, optional: true }
+    - { kind: file, name: aforo-e2e }
+  keys: [event_id, booking_id]
+  resources: [session-storage]
+  tech: auto
+  related:
+    - { project: r1-aforo-spec, type: complements }
+    - { project: l09-ref-web-react, type: alternative }
+    - { project: l10-ref-web-angular, type: alternative }

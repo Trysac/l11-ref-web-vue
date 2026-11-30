@@ -1,0 +1,27 @@
+# Aforo implementation manifest (schema r1-impl.v1 from r1-aforo-spec/contract/schemas).
+# `port` is the interface value of the scoreboard harness (4173 for web); locally this repo uses the
+# portfolio wave-2 port block: dev 21100, serve 21173, oracle 21180 (`WEB_PORT=4173 ./make up`).
+schema: r1-impl.v1
+id: L11
+repo: l11-ref-web-vue
+kind: web
+conformsTo: 2.x
+stack:
+  language: { name: typescript, version: 6.0.3 }
+  framework: { name: vue, version: 3.5.46 }
+  libraries:
+    - { name: vue-router, version: 5.5.3 }
+    - { name: pinia, version: 4.1.0 }
+    - { name: '@tanstack/vue-query', version: 5.108.4 }
+    - { name: vue-i18n, version: 11.4.24 }
+    - { name: openapi-fetch, version: 0.17.0 }
+    - { name: vee-validate, version: 4.15.1 }
+    - { name: ajv, version: 8.20.0 }
+    - { name: msw, version: 3.0.8 }
+commands:
+  up: ./make up
+  seed: ./make oracle
+  test: ./make test
+  conformance: ./make e2e
+  bench: ./make load
+port: 4173

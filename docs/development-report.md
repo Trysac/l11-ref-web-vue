@@ -12,8 +12,8 @@
 | Tokens cache creation / read | 0 / 0 |
 | Cost, API-equivalent (USD) | 0 |
 | Token source | unavailable |
-| Errors logged | 6 |
-| Mean time to fix (min) | 5.2 |
+| Errors logged | 7 |
+| Mean time to fix (min) | 4.7 |
 | Recurrence rate | 0 % |
 | Local validations | 10 (ci: 3/5, e2e: 1/3, load: 2/2) |
 | Validations green at the first run of a commit | 71.4 % (5/7) |
@@ -25,7 +25,7 @@
 | Phase | Minutes | Sessions | Errors | Tests | Domain coverage | Exit criteria |
 |---|---|---|---|---|---|---|
 | F1 | — | 1 | 0 | — | — | met |
-| F2 | — | 1 | 0 | 87 | — | met |
+| F2 | — | 1 | 1 | 87 | — | met with deviation |
 | F3 | — | 1 | 3 | 87 | 92.78 | met |
 | F4 | — | 1 | 1 | 56 | — | met |
 | F5 | — | 1 | 0 | — | — | met |
@@ -45,6 +45,7 @@
 | E004 | F4 | performance | bundle-budget | Initial JS 79.7 KB gz against the 75 KB target of the card (ceiling 125 KB) | 6 |
 | E005 | F6 | process | manual-run | verification_cmd of F001-F012 in feature_list.json name test paths that do not exist in this layout | 3 |
 | E006 | F6 | dependency | manual-run | ./make sbom failed: npm ls ELSPROBLEMS (pinia wants @vue/devtools-api ^8, fdir wants picomatch ^3 // ^4) | 6 |
+| E007 | F2 | process | review | 075b71f feat: add api client, stores, i18n and shared components landed before the RED commit af819d8 (gestor audit) | 2 |
 
 ## Tests and validations
 

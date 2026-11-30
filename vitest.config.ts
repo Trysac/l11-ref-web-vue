@@ -4,6 +4,8 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [vue()],
   define: { __APP_VERSION__: JSON.stringify('test') },
+  // Same runtime-only vue-i18n build as vite.config.ts, so tests cover the shipped message compiler.
+  resolve: { alias: { 'vue-i18n': 'vue-i18n/dist/vue-i18n.runtime.esm-bundler.js' } },
   test: {
     environment: 'jsdom',
     setupFiles: ['tests/setup.ts'],

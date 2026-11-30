@@ -16,7 +16,17 @@ const proxy: Record<string, ProxyOptions> = Object.fromEntries(
 export default defineConfig({
   base: '/',
   plugins: [vue()],
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    // Composition API only, no devtools hooks: lets the bundler drop vue-i18n's legacy API.
+    __VUE_I18N_FULL_INSTALL__: 'false',
+    __VUE_I18N_LEGACY_API__: 'false',
+    __INTLIFY_PROD_DEVTOOLS__: 'false',
+  },
+  resolve: {
+    // src/i18n supplies its own CSP-safe message compiler, so the runtime-only build is enough.
+    alias: { 'vue-i18n': 'vue-i18n/dist/vue-i18n.runtime.esm-bundler.js' },
+  },
   server: { host: '127.0.0.1', port: 21100, strictPort: true, proxy },
   preview: { host: '127.0.0.1', port: Number(process.env.WEB_PORT ?? 21173), strictPort: true, proxy },
   build: {

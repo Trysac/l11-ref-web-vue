@@ -2,6 +2,10 @@
 
 [English](README.md)
 
+> **Repos relacionados.** El contrato y su suite de conformidad viven en [r1-aforo-spec](https://github.com/Trysac/r1-aforo-spec),
+> que lista las demás implementaciones de Aforo. Esos repos están pendientes de publicar: sus enlaces
+> pueden dar 404 hasta que sean públicos.
+
 ![Agenda de Aforo, tema claro, escritorio](docs/img/preview.png)
 
 <p>

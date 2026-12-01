@@ -2,6 +2,10 @@
 
 [Español](README.es.md)
 
+> **Related repositories.** The contract and its conformance suite live in [r1-aforo-spec](https://github.com/Trysac/r1-aforo-spec),
+> which lists the other Aforo implementations. Those repositories are pending publication: links to
+> them may return 404 until they are public.
+
 ![Aforo agenda, light theme, desktop](docs/img/preview.png)
 
 <p>

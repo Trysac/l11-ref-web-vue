@@ -1,4 +1,4 @@
-# gitleaks configuration for l11-ref-web-vue (from portfolio-platform repo-template).
+# gitleaks configuration for l11-ref-web-vue (from shared repo template).
 # Extends the default ruleset; only example files and documented placeholders are allow-listed.
 title = "l11-ref-web-vue"
 

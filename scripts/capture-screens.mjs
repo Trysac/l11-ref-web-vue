@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// UX audit capture (00a 05-seguimiento/tanda-2026-11/auditoria-ui-ux.md), shared by the Aforo webs
+// UX audit capture (private UI/UX audit procedure), shared by the Aforo webs
 // (L09, L10): every screen of the backend-free demo at 375, 768, 1366 and 1440 px in light and dark,
 // with axe (WCAG 2.x A/AA), horizontal-overflow and touch-target checks. Needs the mock build served.
 // Usage: node scripts/capture-screens.mjs <base-url> <out-dir> [--only=375,1440] [--pages=agenda,event]

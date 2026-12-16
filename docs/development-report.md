@@ -15,8 +15,8 @@
 | Errors logged | 7 |
 | Mean time to fix (min) | 4.7 |
 | Recurrence rate | 0 % |
-| Local validations | 13 (ci: 5/8, e2e: 1/3, load: 2/2) |
-| Validations green at the first run of a commit | 70 % (7/10) |
+| Local validations | 14 (ci: 6/9, e2e: 1/3, load: 2/2) |
+| Validations green at the first run of a commit | 72.7 % (8/11) |
 | ADRs | 12 |
 | needs-miguel rows open | 5 |
 

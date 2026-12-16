@@ -1,6 +1,6 @@
 # Aforo Web Vue — state
 
-Last update: 2026-12-16 (v1.0.1)
+Last update: 2026-12-16 (v1.0.2)
 Phase: F6 — Closed
 
 ## Estado: CERRADO EN CÓDIGO (2026-12-16)

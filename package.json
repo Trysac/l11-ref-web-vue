@@ -1,6 +1,6 @@
 {
   "name": "l11-ref-web-vue",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Aforo Web in Vue: reference booking client of the Aforo spec (R1 family)",
   "license": "MIT",

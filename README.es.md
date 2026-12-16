@@ -110,7 +110,7 @@ Doce ADR en [`docs/adr/`](docs/adr/); las revisables por el dueño son 0003 (tok
 ## Validación local y despliegue
 
 Sin Docker ni CI alojada: `./make ci` (formato, lint, tipos, tests con cobertura, sincronía de spec,
-contrato de test-ids, seguridad, gitleaks, `npm audit`, licencias), `./make e2e` y `./make load`.
+contrato de test-ids, seguridad, gitleaks, `npm audit`, licencias), `./make e2e` y `./make lighthouse`.
 Cada ejecución añade una línea a `devlog/ci.jsonl`. La demo está pensada para Cloudflare Pages en modo
 mock (`./make deploy`).
 

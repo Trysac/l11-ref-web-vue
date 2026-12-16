@@ -3,7 +3,7 @@
 schemaVersion: 1
 id: l11-ref-web-vue
 title: Aforo Web · Vue
-tagline: Same app, same E2E suite — modern Vue next to React and Angular
+tagline: Same app, same E2E suite - modern Vue beside React and Angular
 type: application
 domains: [web-frontend, accessibility, api-client, reference-architecture]
 status: beta
@@ -26,6 +26,7 @@ stack:
     playwright,
   ]
 links:
+  repo: https://github.com/Trysac/l11-ref-web-vue
   demo: null # needs-miguel: Cloudflare Pages project (docs/handoff/miguel-checklist.md #1)
   video: null
   caseStudy: hub
@@ -53,7 +54,7 @@ highlights: [contract-first, modern-vue, composables, idempotent-writes, accessi
 learnings:
   - A repeated dynamic import() still waits a task even when the chunk is cached; resolving from the cached module lets a route commit its URL before a reload can interrupt it.
   - In TanStack Query, removing a query that a mounted component still observes keeps its data; signing in over a resumed session has to reset and refetch, or the header keeps the previous user.
-visibility: private # needs-miguel: owner rule, repositories stay private until published
+visibility: public
 draft: true
 commercial:
   name: Aforo

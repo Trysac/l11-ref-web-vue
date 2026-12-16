@@ -153,6 +153,17 @@ Vitest 5.1.2 · Vue Test Utils 2.6.0 · Playwright 1.65.1 · @axe-core/playwrigh
 with eslint-plugin-vue and vuejs-accessibility · Prettier · Lighthouse 13.6 · Node ≥ 22.12
 (`.node-version` 22.23.5).
 
+## How to verify
+
+```sh
+npm ci
+./make ci        # format, lint, types, tests + coverage, spec-sync, test ids, security, gitleaks, audit, licences
+./make e2e       # shared @aforo/e2e suite against the r1 oracle (needs the r1-aforo-spec checkout and Python deps)
+./make lighthouse
+```
+
+Closure notes: `docs/security-notes.md`. Evidence of each run: `devlog/ci.jsonl`.
+
 ## Local validation and deployment
 
 There is no Docker and no hosted CI. Everything runs locally:
@@ -161,7 +172,7 @@ There is no Docker and no hosted CI. Everything runs locally:
   security scan, gitleaks, `npm audit` of runtime dependencies, licences. The pre-push hook
   (`./make setup`) runs it.
 - `./make e2e`: production build in proxy mode, oracle and `vite preview`, then the shared suite.
-- `./make load`: proxy build, bundle budget, Lighthouse.
+- `./make lighthouse`: proxy build, bundle budget, Lighthouse.
 
 Each run appends a line to `devlog/ci.jsonl`. The demo is meant for Cloudflare Pages in mock mode
 (`./make deploy`).

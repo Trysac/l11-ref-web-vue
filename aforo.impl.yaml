@@ -23,5 +23,5 @@ commands:
   seed: ./make oracle
   test: ./make test
   conformance: ./make e2e
-  bench: ./make load
+  bench: ./make lighthouse
 port: 4173

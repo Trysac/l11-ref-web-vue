@@ -6,7 +6,7 @@ NODE ?= node
 NPM ?= npm
 SPEC ?= ../r1-aforo-spec
 
-.PHONY: help setup install sync dev build preview up test ci e2e load oracle report sbom deploy clean
+.PHONY: help setup install sync dev build preview up test ci e2e lighthouse oracle report sbom deploy clean
 
 help: ## List targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-10s %s\n", $$1, $$2}'
@@ -41,7 +41,7 @@ ci: ## Local gate: format, lint, types, tests+coverage, spec sync check, contrac
 e2e: ## Shared @aforo/e2e suite + own tests against the reference oracle (needs $(SPEC) and Python deps)
 	$(NODE) scripts/run-target.mjs e2e
 
-load: ## Build + Lighthouse (performance >= 90, accessibility = 100) + bundle budget
+lighthouse: ## Build + Lighthouse (performance >= 90, accessibility = 100) + bundle budget
 	$(NODE) scripts/run-target.mjs load
 
 oracle: ## Run the spec's reference oracle on 127.0.0.1:21180 (test mode, fixed clock)

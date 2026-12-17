@@ -12,3 +12,5 @@
 {"schema":"devlog.v1","type":"ci","at":"2026-12-01T16:59:54-05:00","branch":"chore/public-prep","sha":"3dcab34","target":"ci","conclusion":"success","minutes":1.69,"failed_step":null,"tests_total":87,"tests_failed":0,"skipped":[]}
 {"schema":"devlog.v1","type":"ci","at":"2026-12-16T13:49:49-05:00","branch":"main","sha":"86b9d5d","target":"ci","conclusion":"success","minutes":0.86,"failed_step":null,"tests_total":87,"tests_failed":0,"skipped":[]}
 {"schema":"devlog.v1","type":"ci","at":"2026-12-16T13:51:26-05:00","branch":"main","sha":"eaaf067","target":"ci","conclusion":"success","minutes":0.85,"failed_step":null,"tests_total":87,"tests_failed":0,"skipped":[]}
+{"schema":"devlog.v1","type":"ci","at":"2026-12-17T02:43:12-05:00","branch":"main","sha":"1cecd36","target":"ci","conclusion":"success","minutes":1.85,"failed_step":null,"tests_total":87,"tests_failed":0,"skipped":[]}
+{"schema":"devlog.v1","type":"ci","at":"2026-12-17T02:45:52-05:00","branch":"main","sha":"1cecd36","target":"e2e","conclusion":"success","minutes":2.51,"failed_step":null,"tests_total":56,"tests_failed":0,"skipped":[]}

@@ -6,3 +6,7 @@
 - 2026-11-30T13:00Z — Release 1.0.0: README EN/ES, user guide, accessibility statement, owner checklist, tracking (mirador.yaml, STATE.md, odd/tasks/l11.md), portfolio and implementation manifests, SBOM (E006). F001–F012 verification commands need the owner (E005).
 - 2026-11-30T13:00Z — Usage snapshot at close (get_usage): weekly all models 35 % (resets 2026-12-04T21:00Z), weekly Fable 0 %, extra usage off; session context 141,439 / 180,000 tokens (79 %).
 - 2026-11-30T13:10Z — Gestor audit: phase deviation in F2. `075b71f` (feat) entered before RED `af819d8`; keystone requires RED before any feat. Cause: shared modules committed as scaffold before their tests. Correction: no history rewrite; recorded as E007 and in phases.jsonl F2; every future feat is preceded by its RED test.
+
+## 2026-12-17 (make e2e re-run, closure gap)
+
+- `make ci` green (87 tests). `make e2e` against the r1 v2.0.3 oracle: 56 passed, 0 failed, 2.5 min. No processes left running.

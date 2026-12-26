@@ -27,7 +27,7 @@ TanStack Query para el estado del servidor.
 
 ## Resultados
 
-**Conforme con la spec de Aforo 2.x** · spec `Trysac/r1-aforo-spec` v2.0.2, commit `6134486` fijado
+**Conforme con la spec de Aforo 2.x** · spec `Trysac/r1-aforo-spec` v2.0.2, commit `4a81305` fijado
 en [`spec/SOURCE`](spec/SOURCE).
 
 | Comprobación | Resultado |

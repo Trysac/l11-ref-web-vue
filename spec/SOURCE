@@ -1,4 +1,4 @@
 # Vendored from Trysac/r1-aforo-spec by scripts/sync-spec.mjs. Do not edit: change the spec and re-sync.
 repository=https://github.com/Trysac/r1-aforo-spec
-commit=52ff73e1406ae45f9500c5fd5b79c867855a66b4
+commit=9d67e3951fa1a57bda6430420344a8d8104f2a46
 describe=v2.0.3

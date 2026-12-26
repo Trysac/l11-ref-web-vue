@@ -27,7 +27,7 @@ for server state.
 
 ## Results
 
-**Conforms to Aforo spec 2.x** · spec `Trysac/r1-aforo-spec` v2.0.2, commit `6134486` pinned in
+**Conforms to Aforo spec 2.x** · spec `Trysac/r1-aforo-spec` v2.0.2, commit `4a81305` pinned in
 [`spec/SOURCE`](spec/SOURCE).
 
 | Check | Result |

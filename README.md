@@ -2,9 +2,9 @@
 
 [Español](README.es.md)
 
-> **Related repositories.** The contract and its conformance suite live in [r1-aforo-spec](https://github.com/Trysac/r1-aforo-spec),
-> which lists the other Aforo implementations. Those repositories are pending publication: links to
-> them may return 404 until they are public.
+> **The contract is not public yet.** It lives with its conformance suite in `r1-aforo-spec`, a private
+> repository for now: links to it return 404, and the commands that download it (`make setup`, the conformance
+> profiles) only work for its owner. The results below come from local runs, with their evidence in this repository.
 
 ![Aforo agenda, light theme, desktop](docs/img/preview.png)
 
@@ -197,7 +197,6 @@ reviews.
   ([ADR-0003](docs/adr/0003-session-tokens-memory-first.md)).
 - The feature list's verification commands for F001–F012 point to test paths that do not exist in
   this layout; those features stay unmarked until the owner approves rewriting the commands.
-- The repository is private by the owner's rule.
 
 ## Licence
 

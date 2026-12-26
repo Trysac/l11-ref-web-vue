@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-> **Repos relacionados.** El contrato y su suite de conformidad viven en [r1-aforo-spec](https://github.com/Trysac/r1-aforo-spec),
-> que lista las demás implementaciones de Aforo. Esos repos están pendientes de publicar: sus enlaces
-> pueden dar 404 hasta que sean públicos.
+> **El contrato aún no es público.** Vive con su suite de conformidad en `r1-aforo-spec`, por ahora un repositorio
+> privado: sus enlaces dan 404, y los comandos que lo descargan (`make setup`, los perfiles de conformidad) solo
+> le funcionan al dueño. Los resultados de abajo salen de corridas locales, con su evidencia en este repositorio.
 
 ![Agenda de Aforo, tema claro, escritorio](docs/img/preview.png)
 
@@ -131,7 +131,6 @@ constructora, así que no son revisiones independientes.
 - Los tokens viven en memoria y se reflejan en `sessionStorage` por pestaña (ADR-0003).
 - Los comandos de verificación F001–F012 de `feature_list.json` apuntan a rutas de test que no existen
   en esta estructura; quedan sin marcar hasta que el dueño apruebe reescribirlos.
-- El repositorio es privado por regla del dueño.
 
 ## Licencia
 
